@@ -1,0 +1,16 @@
+.lake/
+*/*.o
+/array/array
+/enum/enum
+/equivalence-quotient/equivalence-quotient
+/function/function
+/generic/generic
+/immutability/immutability
+/loop/loop
+/option/option
+/proof-of-property/proof-of-property
+/structure/structure
+/sum-type/sum-type
+/termination/termination
+/transition-system/transition-system
+/typeclass/typeclass

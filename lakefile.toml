@@ -1,0 +1,8 @@
+name = "math-lean-toolbox"
+version = "0.1.0"
+
+# CSLib brings Mathlib with it, at the version CSLib was built against.
+[[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib.git"
+rev = "main"
