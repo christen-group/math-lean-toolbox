@@ -2,7 +2,7 @@
 
 Small, standalone examples of the basic elements of programming, each written twice: once in Lean 4, where the element is a mathematical object that can be reasoned about and proved correct, and once in C++23, where it is implemented close to the hardware. Each entry is one folder with a Lean file, a C++ program, a Makefile and a README that defines the element in computer-science terms, shows both versions side by side, and says what one language guarantees that the other does not.
 
-The toolbox serves a way of working in which a formal definition and its proofs in Lean are implemented directly in C++ aligned to the hardware. Entries that use Mathlib and CSLib show how definitions from these libraries turn into C++ code.
+Entries that use Mathlib and CSLib show how definitions from these libraries can be implemented in C++.
 
 Entries are added as they come up and are listed alphabetically; the categories below group them by topic. An entry can appear under more than one category.
 

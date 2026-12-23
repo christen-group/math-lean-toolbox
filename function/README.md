@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-A simulation step, a measure, an indicator: in the group's data-oriented C++ these are free functions on plain data. Writing them first as Lean functions makes their meaning precise and lets properties be proved about them.
+A simulation step, a measure, an indicator: in data-oriented C++ these are free functions on plain data. As Lean functions, their meaning is precise and properties can be proved about them.
 
 ## Side by side
 

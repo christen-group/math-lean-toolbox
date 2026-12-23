@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-Containers, pairs, maps over data, and the motif histogram code are written once for many element types.
+Containers, pairs, maps over data and histograms are written once for many element types.
 
 ## Side by side
 

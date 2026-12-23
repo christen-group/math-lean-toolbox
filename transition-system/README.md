@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-The group's cellular-automaton and motif code is built on update functions like this one. CSLib gives the update its standard meaning as a transition system, with general results (multistep transitions, determinism, termination) that then apply to it.
+Cellular automata and many other simulation codes are built on update functions like this one. CSLib gives the update its standard meaning as a transition system, with general results (multistep transitions, determinism, termination) that then apply to it.
 
 ## Side by side
 

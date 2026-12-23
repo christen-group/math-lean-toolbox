@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-What the concept is for, and where it appears in the group's projects.
+What the concept is for, and where it is typically used in scientific computing.
 
 ## Side by side
 

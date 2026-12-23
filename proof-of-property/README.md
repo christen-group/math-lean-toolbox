@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-The group's motif code relies on properties (soundness and completeness of canonical representatives, conservation laws). Proving them in Lean and checking them again in C++ makes clear which guarantees hold for all inputs and which only for the tested ones.
+Simulation code often relies on properties such as conservation laws or the correctness of a symmetry reduction. Proving them in Lean and checking them again in C++ makes clear which guarantees hold for all inputs and which only for the tested ones.
 
 ## Side by side
 

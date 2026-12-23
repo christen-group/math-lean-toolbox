@@ -10,18 +10,18 @@
 
 ## Why it matters
 
-Motifs that differ only by a symmetry (a mirror image, a rotation, a swap of state labels) count as the same motif. This entry is the smallest version of the motif equivalence in the group's motif-fingerprinting work: the relation and its canonical representatives are proved correct in Lean, and the table is what the C++ code uses.
+Patterns that differ only by a symmetry (a mirror image, a rotation, a swap of state labels) are often counted as the same pattern, for example when classifying the local configurations of a cellular automaton. In Lean the relation and its canonical representatives can be proved correct; a lookup table of the canonical representatives is what the C++ code uses.
 
 ## Side by side
 
 | Lean (`equivalence-quotient.lean`) | C++ (`equivalence-quotient.cpp`) |
 |---|---|
-| `def mirror (x : Fin 8) : Fin 8` | `constexpr Motif mirror(Motif x)` |
-| `def canon x := min x (mirror x)` | `constexpr Motif canon(Motif x)` |
-| `def Mirrored x y := y = x ∨ y = mirror x` | `constexpr bool mirrored(Motif x, Motif y)` |
+| `def mirror (x : Fin 8) : Fin 8` | `constexpr Pattern mirror(Pattern x)` |
+| `def canon x := min x (mirror x)` | `constexpr Pattern canon(Pattern x)` |
+| `def Mirrored x y := y = x ∨ y = mirror x` | `constexpr bool mirrored(Pattern x, Pattern y)` |
 | `theorem mirrored_refl/symm/trans` by `decide` | the same checks in `check_all()` |
 | `theorem canon_sound`, `canon_complete` | soundness and completeness in `check_all()` |
-| `Motif.canon := Quotient.lift canon canon_complete` | `canon_table`, filled at compile time |
+| `Pattern.canon := Quotient.lift canon canon_complete` | `canon_table`, filled at compile time |
 
 ## Lean
 
@@ -29,7 +29,7 @@ Motifs that differ only by a symmetry (a mirror image, a rotation, a swap of sta
 lake env lean equivalence-quotient/equivalence-quotient.lean    # from the top folder
 ```
 
-A motif is a row of three binary cells, coded as `Fin 8` (the numbers 0..7). `mirror` swaps the left and right bit, and `canon` takes the smaller of a motif and its mirror image. Because there are only 8 motifs, every property is proved by `decide`, which checks all cases: an *exhaustive* machine-checked proof. `mirrored_iff_ker` states that the relation is exactly Mathlib's `Setoid.ker canon`. Finally `Quotient.lift` turns `canon` into a function on the quotient type `Motif`; Lean only accepts this because `canon_complete` proves that `canon` gives the same result on equivalent motifs. That proof is the formal reason why the C++ lookup table is well defined. The expected output of each `#eval` line is in the comment next to it.
+A pattern is a row of three binary cells, coded as `Fin 8` (the numbers 0..7). `mirror` swaps the left and right bit, and `canon` takes the smaller of a pattern and its mirror image. Because there are only 8 patterns, every property is proved by `decide`, which checks all cases: an *exhaustive* machine-checked proof. `mirrored_iff_ker` states that the relation is exactly Mathlib's `Setoid.ker canon`. Finally `Quotient.lift` turns `canon` into a function on the quotient type `Pattern`; Lean only accepts this because `canon_complete` proves that `canon` gives the same result on equivalent patterns. That proof is the formal reason why the C++ lookup table is well defined. The expected output of each `#eval` line is in the comment next to it.
 
 ## C++
 
@@ -41,7 +41,7 @@ The same three functions on `std::uint8_t`. `canon_table` is filled by a lambda 
 
 ## Where they differ
 
-For 8 motifs both sides check every case, so they establish the same facts. The difference shows when the size grows: Lean's `decide` and C++'s `consteval` both slow down, but in Lean the properties can instead be proved for every neighbourhood size at once, and the quotient type makes it impossible to use a function that does not respect the equivalence. In C++, the table is correct because the checks passed; the type `Motif` does not know about classes.
+For 8 patterns both sides check every case, so they establish the same facts. The difference shows when the size grows: Lean's `decide` and C++'s `consteval` both slow down, but in Lean the properties can instead be proved for every neighbourhood size at once, and the quotient type makes it impossible to use a function that does not respect the equivalence. In C++, the table is correct because the checks passed; the type `Pattern` does not know about classes.
 
 ## Exercises
 

@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-The group's C++ is data-oriented: plain structs and free functions. A Lean structure with a proof field states the invariant (here: the number of cells is width × height) once, and the type then guarantees it everywhere.
+Data-oriented C++ uses plain structs and free functions. A Lean structure with a proof field states the invariant (here: the number of cells is width × height) once, and the type then guarantees it everywhere.
 
 ## Side by side
 

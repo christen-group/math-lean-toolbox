@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-Lattices, motif histograms and time series are arrays. In Lean the index bound can be proved once, so the compiled code needs no bounds check; in C++ the programmer chooses between unchecked `[]` and checked `.at()`.
+Lattices, histograms and time series are arrays. In Lean the index bound can be proved once, so the compiled code needs no bounds check; in C++ the programmer chooses between unchecked `[]` and checked `.at()`.
 
 ## Side by side
 

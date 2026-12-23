@@ -10,7 +10,7 @@
 
 ## Why it matters
 
-Arithmetic on new types, printing, and generic algorithms over "anything with an area" or "anything with a neighbourhood". In the group's data-oriented C++, overloaded free functions play the role of instances.
+Arithmetic on new types, printing, and generic algorithms over "anything with an area" or "anything with a neighbourhood". In data-oriented C++, overloaded free functions play the role of instances.
 
 ## Side by side
 
