@@ -5,8 +5,9 @@ function in C++
 
 A cellular automaton is a transition system: its states are lattice configurations,
 and one time step takes a configuration to the next. Here: rule 184
-on a ring of 8 cells. An occupied cell (true) moves its content one cell to the right if
-that cell is empty. -/
+on a ring of 8 cells, the standard cellular-automaton model of traffic flow on a one-lane
+ring road. A car (occupied cell, true) moves one cell to the right if the road ahead is
+free (the cell to the right is empty). -/
 
 open Cslib
 
@@ -14,13 +15,13 @@ abbrev Ring := Fin 8 → Bool
 
 -- One synchronous update of all cells. `i + 1` and `i - 1` wrap around the ring.
 def step (s : Ring) : Ring := fun i =>
-  if s i then s (i + 1)          -- an occupied cell stays occupied if the cell ahead is occupied
-  else s (i - 1)                 -- an empty cell becomes occupied if the cell behind is occupied
+  if s i then s (i + 1)          -- a car stays if the car ahead blocks it (occupied cell, occupied cell to the right)
+  else s (i - 1)                 -- a free place receives the car from behind, if any (empty cell, occupied cell to the left)
 
 def render (s : Ring) : String :=
   String.ofList ((List.finRange 8).map fun i => if s i then '#' else '.')
 
-def start : Ring := fun i => i.val < 3   -- three adjacent occupied cells: ###.....
+def start : Ring := fun i => i.val < 3   -- a jam of three cars (three adjacent occupied cells): ###.....
 
 #eval (List.range 4).map fun k => render (step^[k] start)
 -- ["###.....", "##.#....", "#.#.#...", ".#.#.#.."]
@@ -38,7 +39,7 @@ instance : ca.Deterministic where
 example (s : Ring) : ca.MTr s [(), ()] (step (step s)) :=
   .stepL rfl (.stepL rfl .refl)
 
--- The number of occupied cells is conserved: a property of `step` checked for all 2^8 configurations.
+-- Cars are neither created nor removed (the number of occupied cells is conserved): a property of `step` checked for all 2^8 configurations.
 -- `ofCode n` is the configuration whose cells are the bits of n, as in the C++ code.
 def occupied (s : Ring) : Nat := ((List.finRange 8).filter s).length
 def ofCode (n : Fin 256) : Ring := fun i => n.val.testBit i.val

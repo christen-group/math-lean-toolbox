@@ -1,6 +1,7 @@
 // transition-system: a state-update function in C++, CSLib's labelled transition
-// system in Lean. Rule 184 on a ring of 8 cells: an occupied cell (1) moves its
-// content one cell to the right if that cell is empty.
+// system in Lean. Rule 184 on a ring of 8 cells, the standard model of traffic flow:
+// a car (occupied cell, 1) moves one cell to the right if the road ahead is free
+// (the cell to the right is empty).
 #include <array>
 #include <bit>
 #include <cstdint>
@@ -27,7 +28,7 @@ std::string show(Ring s) {
     return out;
 }
 
-// The number of occupied cells is conserved: checked for all 256 configurations at compile time.
+// Cars are neither created nor removed (the number of occupied cells is conserved): checked for all 256 configurations at compile time.
 consteval bool occupied_conserved() {
     for (unsigned s = 0; s < 256; ++s)
         if (std::popcount(step(static_cast<Ring>(s))) != std::popcount(static_cast<Ring>(s)))
@@ -37,7 +38,7 @@ consteval bool occupied_conserved() {
 static_assert(occupied_conserved());
 
 int main() {
-    Ring s = 0b00000111;   // three adjacent occupied cells: ###.....
+    Ring s = 0b00000111;   // a jam of three cars (three adjacent occupied cells): ###.....
     for (int k = 0; k < 4; ++k) {
         std::println("{}", show(s));   // ###..... / ##.#.... / #.#.#... / .#.#.#..
         s = step(s);
